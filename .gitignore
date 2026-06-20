@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Environment files
+.env
+.env.*
+
+# Backend generated data
+Master_Rag_Backend/master_rag_v2/final_system/
+Master_Rag_Backend/master_rag_v2/RAG DATA/
+Master_Rag_Backend/master_rag_v2/rag_build/
+Master_Rag_Backend/master_rag_v2/rag_index/
+Master_Rag_Backend/master_rag_v2/Process_Wiki/Wiki Agency-20260123124221.md
+Master_Rag_Backend/master_rag_v2/Process_Wiki/Wiki Agency-2026012312401380.pdf
+Master_Rag_Backend/master_rag_v2/drive_file_mapping.json
+Master_Rag_Backend/master_rag_v2/notes.txt
+Master_Rag_Backend/master_rag_v2/ques_jona.txt
+Master_Rag_Backend/master_rag_v2/rq.txt
+Master_Rag_Backend/master_rag_v2/system_qa_results_transcriptions.json
+Master_Rag_Backend/master_rag_v2/system_qa_results.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+build/
+out/
+
+# Vite
+.vite/
+node_modules/.vite/
+
+# Tool and cache folders
+.cache/
+.cache-loader/
+.parcel-cache/
+.eslintcache
+
+# Coverage
+coverage/
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo
+
+# Editor directories and files
+.vscode/
+!Master_Rag_Frontend/.vscode/
+!Master_Rag_Frontend/.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+.history/
+.pnp*
+*.local
