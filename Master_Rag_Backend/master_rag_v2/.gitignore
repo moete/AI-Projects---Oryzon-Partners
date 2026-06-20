@@ -41,3 +41,7 @@ system_qa_results.json
 # OS
 .DS_Store
 Thumbs.db
+
+
+#env
+.env
