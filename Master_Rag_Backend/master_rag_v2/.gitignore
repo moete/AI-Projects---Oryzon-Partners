@@ -1,0 +1,43 @@
+
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Project-specific folders
+final_system/
+RAG DATA/
+rag_build/
+rag_index/
+
+# Process Wiki files
+Process_Wiki/Wiki Agency-20260123124221.md
+Process_Wiki/Wiki Agency-2026012312401380.pdf
+drive_file_mapping.json
+# Notes and temporary files
+notes.txt
+ques_jona.txt
+rq.txt
+
+# Generated results
+system_qa_results_transcriptions.json
+system_qa_results.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

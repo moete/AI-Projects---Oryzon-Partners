@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./Master_Rag_Backend/master_rag_v2
+    env_file:
+      - ./Master_Rag_Backend/master_rag_v2/.env
+    ports:
+      - "8000:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./Master_Rag_Frontend
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    restart: unless-stopped

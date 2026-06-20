@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: RAG System API
+  version: "1.0.0"
+  description: FastAPI backend for RAG System with MongoDB Authentication
+servers:
+  - url: http://localhost:8000
+paths:
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: Login and receive access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          description: Token response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '401':
+          description: Unauthorized
+
+  /rag/ask/stream:
+    post:
+      tags: [RAG System]
+      summary: Stream RAG answer (text/plain stream)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RAGRequest'
+      responses:
+        '200':
+          description: Streaming text response (text/plain)
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /rag/health:
+    get:
+      tags: [RAG System]
+      summary: RAG system health
+      responses:
+        '200':
+          description: Health status
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /:
+    get:
+      tags: [Root]
+      summary: Root information
+      responses:
+        '200':
+          description: API info
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /health:
+    get:
+      tags: [Root]
+      summary: Application health
+      responses:
+        '200':
+          description: Health status
+          content:
+            application/json:
+              schema:
+                type: object
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required: [username, password]
+
+    Token:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+      required: [access_token]
+
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+        content:
+          type: string
+      required: [role, content]
+
+    RAGRequest:
+      type: object
+      properties:
+        question:
+          type: string
+        chat_history:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+      required: [question]
+
+  examples:
+    LoginExample:
+      summary: Example user login
+      value:
+        username: demo
+        password: secret
+
